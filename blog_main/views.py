@@ -1,4 +1,5 @@
 
+from django.http import HttpResponse
 from django.shortcuts import redirect, render
 
 from blogs.models import Blog, Category
@@ -61,3 +62,4 @@ def login(request):
 def logout(request):
     auth.logout(request)
     return redirect('home')
+
