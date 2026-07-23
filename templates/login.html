@@ -4,7 +4,13 @@
 {% load crispy_forms_tags %}
 
 <h3 class="text-center">Login</h3>
-
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-danger text-center">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
 <form action="{% url 'login' %}" method="POST" style="width:500px; margin:auto;">
     {% csrf_token %}
     {{ form | crispy }}
