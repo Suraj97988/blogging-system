@@ -7,6 +7,9 @@ from assignments.models import About
 from .forms import RegistrationForm
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib import auth, messages
+from django.contrib.auth.models import User
+
+
 
 def home(request):
     featured_posts = Blog.objects.filter(is_featured=True, status='Published').order_by('updated_at')
@@ -60,9 +63,6 @@ def register(request):
     }
     return render(request, 'login.html', context)
 
-
-from django.contrib.auth.models import User
-from django.contrib import messages
 
 def login(request):
     if request.method == 'POST':

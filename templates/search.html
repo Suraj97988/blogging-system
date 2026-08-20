@@ -2,7 +2,9 @@
 
 {% block content %}
 
-<h3 class="text-warning" style="letter-spacing: 2px;">Search Term - {{ keyword }}</h3>
+{% if keyword %}
+
+<h3 class="text-warning" style="letter-spacing: 2px;">Search Term - <strong>{{ keyword }}</strong></h3>
 <div class="row mb-2">
   {% if blogs %}
   {% for i in blogs %}
@@ -16,8 +18,9 @@
     </div>
   </div>
   {% endfor %}
+  {% endif %}
   {% else %}
-  <p>No posts found</p>
+  <p class="alert alert-warning w-25 text-center">No posts found</p>
   {% endif %}
   
 </div>
